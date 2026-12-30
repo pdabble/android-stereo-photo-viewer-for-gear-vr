@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.stereoviewer'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.stereoviewer'
+        minSdk 26
+        // Same era as the Gear VR library, whose driver lookup predates newer Android restrictions.
+        targetSdk 28
+        versionCode 4
+        versionName '2.2'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+    ndkVersion '26.3.11579264'
+    externalNativeBuild { ndkBuild { path 'src/main/jni/Android.mk' } }
+    packagingOptions { jniLibs { useLegacyPackaging true; keepDebugSymbols += '**/libvrapi.so' } }
+    lint { disable 'ExpiredTargetSdkVersion' }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // One fixed key, so a rebuilt app installs over the old one. It is not in the repository;
+    // without it, Android's own debug key is used.
+    if (file('debug.keystore').exists()) signingConfigs { debug { storeFile file('debug.keystore') } }
+    testOptions { unitTests { includeAndroidResources = true
+        all { maxHeapSize = '3g'; systemProperty 'robolectric.graphicsMode', 'NATIVE' } } }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

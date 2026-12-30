@@ -1,0 +1,13 @@
+.gradle/
+.cxx/
+build/
+local.properties
+*.apk
+*-source.zip
+
+# The signing key: whoever has it can make updates that install over this app.
+*.keystore
+*.jks
+
+# Oculus' copyrighted SDK files, downloaded by fetch-vrapi.sh
+app/src/main/jni/vrapi/
